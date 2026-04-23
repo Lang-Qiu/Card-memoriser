@@ -1,7 +1,87 @@
-# Tauri + React + Typescript
+# 桥牌记牌器
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+一款用于桥牌对局的轻量桌面辅助工具。以置顶半透明小窗浮于游戏窗口上方，玩家可快速手动追踪 52 张牌的出牌情况、归属以及当前合同进度。
 
-## Recommended IDE Setup
+## 功能
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- **牌格** — 4 花色 × 13 张，点击标记已出（变灰），长按 500ms 指定出牌方（W / N / E / S）
+- **自动墩追踪** — 4 家依次出牌后自动结算墩胜者，按将牌规则判定；已完成墩计入庄/防双方得墩数
+- **合同面板** — 录入级数、花色、庄家、加倍、局况，实时显示庄方需/已得墩数与防方击败所需墩数
+- **统计面板** — 各花色剩余张数与全局出牌进度
+- **撤销** — `Ctrl+Z` 逐步回退，包含已完成墩的回滚（上限 200 步）
+- **崩溃恢复** — 意外关闭后重启自动提示恢复上次未完成的局
+- **历史归档** — 新局开始时自动将当前局保存至历史，可随时查阅
+- **窗口偏好** — 透明度（50%–100%）、始终置顶开关，位置与大小自动持久化
+
+## 界面预览
+
+```
+┌─────────────────────────────────────┐
+│  桥牌记牌器           —  □  ✕       │  ← 无边框拖拽条
+├─────────────────────────────────────┤
+│  合同：4♥  S  X      庄方 8/10 墩   │
+│                       防方 0/4 墩    │
+├─────────────────────────────────────┤
+│  ♠  A  K  Q  J  10  9  8  7  6…    │
+│  ♥  A  K  Q  J  10  9  8  7  6…    │
+│  ♦  A  K  Q  J  10  9  8  7  6…    │
+│  ♣  A  K  Q  J  10  9  8  7  6…    │
+├─────────────────────────────────────┤
+│  ♠ 13  ♥ 11  ♦ 13  ♣ 13   已出 2   │
+│       新局    重置    撤销           │
+└─────────────────────────────────────┘
+```
+
+## 快捷键
+
+| 快捷键 | 操作 |
+|--------|------|
+| `Ctrl+Z` | 撤销上一步 |
+| `Ctrl+N` | 新局（需确认） |
+
+## 数据存储
+
+所有数据保存在 `~/.bridge-tracker/`：
+
+```
+~/.bridge-tracker/
+├── config.json          # 窗口偏好
+├── current.json         # 当前局（用于崩溃恢复）
+└── history/
+    ├── 2026-04-23-001.json
+    └── 2026-04-23-002.json
+```
+
+## 开发
+
+**环境要求**
+
+- Node.js 18+
+- Rust 1.77+（附带 Cargo）
+- Windows 10/11
+
+**启动开发服务器**
+
+```bash
+cd card-memoriser
+npm install
+npm run tauri dev
+```
+
+**构建安装包**
+
+```bash
+npm run tauri build
+# 输出：src-tauri/target/release/bundle/msi/
+```
+
+## 技术栈
+
+| 层 | 技术 |
+|----|------|
+| 桌面框架 | Tauri v2 |
+| 前端 | React 18 + TypeScript |
+| 状态管理 | Zustand |
+| 样式 | CSS Modules |
+| 后端 | Rust + serde_json |
+| 持久化 | tauri-plugin-window-state + 自定义 JSON 存储 |

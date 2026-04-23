@@ -8,7 +8,7 @@ export type Doubled = 'none' | 'X' | 'XX';
 
 export const SUITS: Suit[] = ['S', 'H', 'D', 'C'];
 export const SUIT_SYMBOLS: Record<Suit, string> = { S: '♠', H: '♥', D: '♦', C: '♣' };
-export const SUIT_COLORS: Record<Suit, string> = { S: '#1a1a2e', H: '#c0392b', D: '#e74c3c', C: '#27ae60' };
+export const SUIT_COLORS: Record<Suit, string> = { S: '#dde1f0', H: '#e74c3c', D: '#e67e22', C: '#2ecc71' };
 
 export const RANK_ORDER: Rank[] = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'];
 export const RANK_VALUE: Record<Rank, number> = {
