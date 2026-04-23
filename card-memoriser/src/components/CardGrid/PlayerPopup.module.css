@@ -1,0 +1,32 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.popup {
+  position: fixed;
+  z-index: 1001;
+  background: rgba(22, 22, 36, 0.97);
+  border: 1px solid var(--border-app);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  gap: 2px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.playerBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.playerBtn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border);
+}

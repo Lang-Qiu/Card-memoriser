@@ -1,0 +1,93 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  min-width: 28px;
+}
+
+.select {
+  height: 22px;
+  padding: 0 4px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.strainSelect {
+  composes: select;
+  width: 42px;
+}
+
+.summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.summaryItem {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+}
+
+.summaryLabel {
+  color: var(--text-dim);
+}
+
+.summaryValue {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.summaryDone {
+  color: #2ecc71;
+}
+
+.summaryNeeded {
+  color: var(--text-secondary);
+}
+
+.contractText {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-right: 4px;
+}
+
+.editBtn {
+  font-size: 11px;
+  color: var(--text-dim);
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.editBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.vulnerable {
+  font-size: 10px;
+  color: var(--text-dim);
+}

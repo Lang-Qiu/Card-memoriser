@@ -1,0 +1,42 @@
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.btn {
+  flex: 1;
+  height: 26px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-size: 11px;
+  color: var(--text-secondary);
+  transition: background 0.1s, color 0.1s;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btnDanger:hover {
+  background: rgba(192, 57, 43, 0.25);
+  border-color: #c0392b;
+  color: #e74c3c;
+}
+
+.btnUndo {
+  composes: btn;
+  flex: 0 0 auto;
+  width: 40px;
+}
+
+.undoDisabled {
+  opacity: 0.35;
+  pointer-events: none;
+}

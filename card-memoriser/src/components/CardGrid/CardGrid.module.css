@@ -1,0 +1,26 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  flex-shrink: 0;
+}
+
+.suitRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.suitLabel {
+  width: 16px;
+  font-size: 14px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  gap: 2px;
+  flex-wrap: nowrap;
+}

@@ -1,0 +1,33 @@
+:root {
+  --bg-app: rgba(16, 16, 26, 0.94);
+  --bg-panel: rgba(255, 255, 255, 0.04);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-active: rgba(255, 255, 255, 0.12);
+  --bg-input: rgba(255, 255, 255, 0.07);
+
+  --border-app: rgba(255, 255, 255, 0.15);
+  --border: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #dde1f0;
+  --text-secondary: rgba(221, 225, 240, 0.6);
+  --text-dim: rgba(221, 225, 240, 0.3);
+
+  --accent: #4e8cff;
+
+  /* Suit colors */
+  --suit-S: #c8ccdf;
+  --suit-H: #e74c3c;
+  --suit-D: #e67e22;
+  --suit-C: #27ae60;
+
+  /* Player colors */
+  --player-W: #3498db;
+  --player-N: #f39c12;
+  --player-E: #9b59b6;
+  --player-S: #2ecc71;
+
+  /* Card */
+  --card-radius: 4px;
+  --card-w: 30px;
+  --card-h: 38px;
+}
